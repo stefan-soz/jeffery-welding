@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Get Your Free Quote - Jeffery Welding &amp; Lineboring</title>
+	   <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<style>
+/* ================= SYSTEM DESIGN TOKENS ================= */
+:root {
+  --bg: #000;
+  --text: #F4F4F5;
+  --text-muted: #cbcbcb;
+  --text-social: #cbcbcb;
+  --accent: #FB6C03;            
+  --accent-hover: #fff;        
+  --steel: rgba(255, 255, 255, 0);
+  --glass: rgba(18, 18, 18, 1);
+  --glass-scrolled: rgba(18, 18, 18, 1);
+  --border: transparent;
+  --bg-card: #0b0b0b;
+  --focus-ring: #FB6C03;
+  --error: #EF4444;
+  --error-bg: rgba(239, 68, 68, 0.1);
+  --success: #10B981;
+  --success-bg: rgba(16, 185, 129, 0.1);
+  
+  /* BUTTON TOKENS */
+  --btn-bg: linear-gradient(
+    180deg,
+    #e05500 0%,
+    #ff8524 22%,
+    #ffc285 38%,
+    #fff5e6 50%,
+    #ffc285 62%,
+    #ff8524 78%,
+    #d44c00 100%
+  );
+  --btn-border: transparent;
+  
+  /* CUT CORNER TOKENS */
+  --cut-lg: 18px;
+  --cut-sm: 10px;
+  --cut-xs: 6px;
+  --grit-texture: url("images/texture.png");
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: "Chakra Petch", sans-serif;
+    font-weight: 500;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ================= HEADER ================= */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--glass);
+    background-image: var(--grit-texture);
+    background-size: 140px 140px;
+    background-blend-mode: multiply;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 16px 24px;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+/* CUT-CORNER BACK BUTTON */
+.back-btn {
+    font-family: "Chakra Petch", sans-serif;
+    text-decoration: none;
+    background: var(--btn-bg);
+    color: #0A0A0B;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 12px 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    clip-path: polygon(
+        var(--cut-sm) 0%, 
+        calc(100% - var(--cut-sm)) 0%, 
+        100% var(--cut-sm), 
+        100% calc(100% - var(--cut-sm)), 
+        calc(100% - var(--cut-sm)) 100%, 
+        var(--cut-sm) 100%, 
+        0% calc(100% - var(--cut-sm)), 
+        0% var(--cut-sm)
+    );
+    transition: filter .25s ease, transform .2s ease;
+    z-index: 2;
+}
+
+.back-btn:hover {
+    filter: brightness(1.12);
+}
+
+.back-btn svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+}
+
+.header-logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-logo img {
+    max-height: 68px;
+    width: auto;
+    display: block;
+}
+
+.header-spacer {
+    width: 120px;
+    z-index: 2;
+}
+
+/* ================= CONTAINER & LAYOUT ================= */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 20px 80px 20px;
+    width: 100%;
+    flex-grow: 1;
+}
+
+/* ================= FORM CARD (4 CORNERS CLIPPED, NO BORDERS) ================= */
+.form-card {
+    max-width: 750px;
+    margin: 0 auto;
+    background-color: var(--bg-card);
+    background-image: var(--grit-texture);
+    background-size: 140px 140px;
+    background-blend-mode: multiply;
+    border: none;
+    padding: 48px 40px;
+    clip-path: polygon(
+        var(--cut-lg) 0%, 
+        calc(100% - var(--cut-lg)) 0%, 
+        100% var(--cut-lg), 
+        100% calc(100% - var(--cut-lg)), 
+        calc(100% - var(--cut-lg)) 100%, 
+        var(--cut-lg) 100%, 
+        0% calc(100% - var(--cut-lg)), 
+        0% var(--cut-lg)
+    );
+}
+
+.form-card:hover {
+    border: none;
+}
+
+/* ================= REDESIGNED EMERGENCY BADGE ================= */
+.emergency-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 20px auto;
+    padding: 10px 18px;
+    background: rgba(251, 108, 3, 0.08);
+    color: var(--text);
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-align: center;
+    clip-path: polygon(
+        var(--cut-xs) 0%, 
+        calc(100% - var(--cut-xs)) 0%, 
+        100% var(--cut-xs), 
+        100% calc(100% - var(--cut-xs)), 
+        calc(100% - var(--cut-xs)) 100%, 
+        var(--cut-xs) 100%, 
+        0% calc(100% - var(--cut-xs)), 
+        0% var(--cut-xs)
+    );
+}
+
+.emergency-badge svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    stroke: var(--accent);
+    fill: none;
+    stroke-width: 2.3;
+}
+
+.emergency-badge a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    transition: color 0.2s ease;
+}
+
+.emergency-badge a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.form-card h1 {
+    font-family: "Chakra Petch", sans-serif;
+    font-size: clamp(1.85rem, 3.2vw, 2.3rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
+    text-align: center;
+    background: var(--btn-bg);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.form-card > p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-bottom: 36px;
+    text-align: center;
+    line-height: 1.55;
+}
+
+/* ================= SECTION HEADINGS ================= */
+.form-section-title {
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 16px;
+    margin-top: 32px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.form-section-title:first-of-type {
+    margin-top: 0;
+}
+
+/* ================= STATUS BANNER ================= */
+.message-banner {
+    display: none;
+    padding: 14px 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+    align-items: center;
+    gap: 12px;
+    line-height: 1.4;
+    clip-path: polygon(
+        var(--cut-xs) 0%, 
+        calc(100% - var(--cut-xs)) 0%, 
+        100% var(--cut-xs), 
+        100% calc(100% - var(--cut-xs)), 
+        calc(100% - var(--cut-xs)) 100%, 
+        var(--cut-xs) 100%, 
+        0% calc(100% - var(--cut-xs)), 
+        0% var(--cut-xs)
+    );
+}
+
+.message-banner.error {
+    background-color: var(--error-bg);
+    color: var(--error);
+}
+
+.message-banner.success {
+    background-color: var(--success-bg);
+    color: var(--success);
+}
+
+/* ================= FORM FIELDS (NO BORDERS) ================= */
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+@media (min-width: 640px) {
+    .form-row.two-cols {
+        flex-direction: row;
+    }
+    .form-row.two-cols .form-group {
+        flex: 1;
+    }
+}
+
+.form-group {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.03);
+    border: none;
+    padding: 18px 22px;
+    color: var(--text);
+    font-size: 0.95rem;
+    font-family: "Chakra Petch", sans-serif;
+    outline: none;
+    transition: background-color 0.25s ease;
+    clip-path: polygon(
+        var(--cut-sm) 0%, 
+        calc(100% - var(--cut-sm)) 0%, 
+        100% var(--cut-sm), 
+        100% calc(100% - var(--cut-sm)), 
+        calc(100% - var(--cut-sm)) 100%, 
+        var(--cut-sm) 100%, 
+        0% calc(100% - var(--cut-sm)), 
+        0% var(--cut-sm)
+    );
+}
+
+.form-group textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.form-group select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FB6C03' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 22px center;
+    background-size: 16px;
+    padding-right: 48px;
+}
+
+.form-group input.invalid,
+.form-group textarea.invalid,
+.form-group select.invalid {
+    background: rgba(239, 68, 68, 0.08) !important;
+}
+
+.form-group input:hover,
+.form-group textarea:hover,
+.form-group select:hover {
+    border: none;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border: none;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.form-group label {
+    position: absolute;
+    left: 20px;
+    top: 18px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    pointer-events: none;
+    padding: 0 8px;
+    transition: transform 0.2s ease, font-size 0.2s ease, color 0.2s ease;
+    transform-origin: left top;
+}
+
+.form-group input:focus ~ label,
+.form-group input:not(:placeholder-shown) ~ label,
+.form-group textarea:focus ~ label,
+.form-group textarea:not(:placeholder-shown) ~ label,
+.form-group select:focus ~ label,
+.form-group select:not([value=""]) ~ label,
+.form-group select.has-value ~ label {
+    transform: translateY(-26px);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.helper-text {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+    margin-left: 12px;
+}
+
+/* Radio Group styling */
+.radio-group-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.radio-group-label {
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 4px;
+}
+
+.radio-options {
+    display: flex;
+    gap: 24px;
+}
+
+.radio-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.radio-label input[type="radio"] {
+    accent-color: var(--accent);
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+/* Checkbox Grid (No Borders) */
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+@media (min-width: 640px) {
+    .checkbox-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px 24px;
+    }
+}
+
+.checkbox-tile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: none;
+    padding: 14px 18px;
+    cursor: pointer;
+    clip-path: polygon(
+        var(--cut-xs) 0%, 
+        calc(100% - var(--cut-xs)) 0%, 
+        100% var(--cut-xs), 
+        100% calc(100% - var(--cut-xs)), 
+        calc(100% - var(--cut-xs)) 100%, 
+        var(--cut-xs) 100%, 
+        0% calc(100% - var(--cut-xs)), 
+        0% var(--cut-xs)
+    );
+    transition: background-color 0.25s ease;
+}
+
+.checkbox-tile:hover {
+    border: none;
+    background-color: rgba(251, 108, 3, 0.06);
+}
+
+.checkbox-tile input[type="checkbox"] {
+    accent-color: var(--accent);
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.checkbox-tile span {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+/* Autofill fixes */
+.form-group input:-webkit-autofill,
+.form-group input:-webkit-autofill:hover,
+.form-group input:-webkit-autofill:focus,
+.form-group textarea:-webkit-autofill,
+.form-group textarea:-webkit-autofill:hover,
+.form-group textarea:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--text) !important;
+    -webkit-box-shadow: 0 0 0px 1000px var(--bg-card) inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+.form-group input:-webkit-autofill ~ label,
+.form-group textarea:-webkit-autofill ~ label {
+    transform: translateY(-26px);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* ================= FILE UPLOAD COMPONENT (NO BORDERS) ================= */
+.file-upload-section {
+    margin-bottom: 24px;
+}
+
+.file-upload-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: none;
+    padding: 30px 20px;
+    cursor: pointer;
+    clip-path: polygon(
+        var(--cut-sm) 0%, 
+        calc(100% - var(--cut-sm)) 0%, 
+        100% var(--cut-sm), 
+        100% calc(100% - var(--cut-sm)), 
+        calc(100% - var(--cut-sm)) 100%, 
+        var(--cut-sm) 100%, 
+        0% calc(100% - var(--cut-sm)), 
+        0% var(--cut-sm)
+    );
+    transition: background-color 0.25s ease;
+    text-align: center;
+}
+
+.file-upload-label:hover,
+.file-upload-label.drag-over {
+    border: none;
+    background-color: rgba(251, 108, 3, 0.06);
+}
+
+.file-upload-label svg {
+    width: 32px;
+    height: 32px;
+    stroke: var(--accent);
+    fill: none;
+    stroke-width: 2;
+    transition: transform 0.2s ease;
+}
+
+.file-upload-label.drag-over svg {
+    transform: translateY(-3px);
+}
+
+.file-upload-text {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.file-upload-hint {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.file-picker-input {
+    display: none;
+}
+
+/* File Preview Grid (No Borders) */
+.file-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.file-tile {
+    position: relative;
+    background: rgba(255, 255, 255, 0.03);
+    border: none;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    clip-path: polygon(
+        var(--cut-xs) 0%, 
+        calc(100% - var(--cut-xs)) 0%, 
+        100% var(--cut-xs), 
+        100% calc(100% - var(--cut-xs)), 
+        calc(100% - var(--cut-xs)) 100%, 
+        var(--cut-xs) 100%, 
+        0% calc(100% - var(--cut-xs)), 
+        0% var(--cut-xs)
+    );
+}
+
+.file-tile-preview {
+    width: 100%;
+    height: 80px;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+}
+
+.file-tile-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.file-tile-preview svg {
+    width: 28px;
+    height: 28px;
+    stroke: var(--text-muted);
+    fill: none;
+    stroke-width: 2;
+}
+
+.file-tile-info {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.file-tile-name {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+}
+
+.file-tile-size {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+.file-remove-btn {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: rgba(0, 0, 0, 0.75);
+    color: #FFFFFF;
+    border: none;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    z-index: 5;
+}
+
+.file-remove-btn:hover {
+    background: var(--error);
+}
+
+.file-remove-btn svg {
+    width: 12px;
+    height: 12px;
+    stroke: #FFFFFF;
+    stroke-width: 2.5;
+}
+
+/* ================= SUBMIT BUTTON ================= */
+.submit-btn {
+    font-family: "Chakra Petch", sans-serif;
+    width: 100%;
+    background: var(--btn-bg);
+    color: #0A0A0B;
+    border: none;
+    padding: 16px 28px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    clip-path: polygon(
+        var(--cut-sm) 0%, 
+        calc(100% - var(--cut-sm)) 0%, 
+        100% var(--cut-sm), 
+        100% calc(100% - var(--cut-sm)), 
+        calc(100% - var(--cut-sm)) 100%, 
+        var(--cut-sm) 100%, 
+        0% calc(100% - var(--cut-sm)), 
+        0% var(--cut-sm)
+    );
+    transition: filter 0.25s ease, transform 0.2s ease;
+    margin-top: 8px;
+    text-transform: uppercase;
+}
+
+.submit-btn:hover {
+    filter: brightness(1.12);
+}
+
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.submit-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+}
+
+/* ================= TRUST & PRIVACY FOOTER ================= */
+.form-trust-notice {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+.form-trust-notice a {
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s ease;
+}
+
+.form-trust-notice a:hover {
+    color: var(--accent);
+}
+
+/* ================= RESPONSIVE ADJUSTMENTS ================= */
+@media (max-width: 768px) {
+    .header-spacer {
+        display: none;
+    }
+    .form-card {
+        padding: 36px 24px;
+    }
+    .form-card h1 {
+        font-size: 1.7rem;
+    }
+}
+</style>
+</head>
+<body>
+<!-- HEADER WITH CENTERED LOGO AND BACK BUTTON -->
+    <header class="site-header">
+        <div class="header-container">
+            <a href="/" class="back-btn">
+                <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Back
+            </a>
+            
+            <a href="/" class="header-logo">
+                <img src="images/Logo.png" alt="Jeffery Welding & Lineboring Logo">
+            </a>
+
+            <div class="header-spacer"></div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="form-card">
+            <!-- Emergency Badge -->
+            <div class="emergency-badge">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                Emergency Welding Available - Call Us Now: <a href="tel:3042399294">304-239-9294</a>
+            </div>
+
+            <h1>Get Your Free, Fast Quote</h1>
+            <p>Tell us what you need and we’ll get back to you with your estimate today.</p>
+
+            <!-- Status Message Banner -->
+            <div id="status-banner" class="message-banner">
+                <span id="status-text"></span>
+            </div>
+
+           <!-- FormSubmit -->
+            <form id="onboarding-form" action="https://formsubmit.co/stefanswebdesigns@gmail.com" method="POST" enctype="multipart/form-data">
+                
+                <!-- Redirect URL -->
+                <input type="hidden" name="_next" value="https://jeffery-welding.stefanswebdesigns.workers.dev/thanks.html">
+
+                
+                <!-- Form Configurations -->
+                <input type="hidden" name="_subject" value="New Quote Request - Jeffery Welding & Lineboring">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_captcha" value="false">
+                
+                <!-- Container for dynamic file attachments -->
+                <div id="file-input-holder"></div>
+
+                <!-- SECTION 1: CONTACT DETAILS -->
+                <div class="form-section-title">Contact Information</div>
+
+                <div class="form-row two-cols">
+                    <div class="form-group">
+                        <input type="text" id="full-name" name="full_name" placeholder=" " required />
+                        <label for="full-name">Name</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="phone" name="phone" placeholder=" " required />
+                        <label for="phone">Phone Number</label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder=" " required />
+                        <label for="email">Email Address</label>
+                    </div>
+                </div>
+
+                <!-- ALL SERVICES CHECKBOX GRID -->
+                <div class="form-section-title">All Services (Check all that apply)</div>
+
+                <div class="checkbox-grid">
+                    <label class="checkbox-tile">
+                        <input type="checkbox" name="services[]" value="Lineboring & Pin Fits" />
+                        <span>Lineboring &amp; Pin Fits</span>
+                    </label>
+                    <label class="checkbox-tile">
+                        <input type="checkbox" name="services[]" value="Bucket & Blade Rebuilds" />
+                        <span>Bucket &amp; Blade Rebuilds</span>
+                    </label>
+                    <label class="checkbox-tile">
+                        <input type="checkbox" name="services[]" value="Coal Mine & Heavy Equipment" />
+                        <span>Coal Mine &amp; Heavy Equipment</span>
+                    </label>
+                    <label class="checkbox-tile">
+                        <input type="checkbox" name="services[]" value="Mobile Welding & Field Repair" />
+                        <span>Mobile Welding &amp; Field Repair</span>
+                    </label>
+                    <label class="checkbox-tile">
+                        <input type="checkbox" name="services[]" value="Trailer, Frame & Bed Repair" />
+                        <span>Trailer, Frame &amp; Bed Repair</span>
+                    </label>
+                    <label class="checkbox-tile">
+                        <input type="checkbox" name="services[]" value="Custom Fabrication & Hitches" />
+                        <span>Custom Fabrication &amp; Hitches</span>
+                    </label>
+                    <label class="checkbox-tile">
+                        <input type="checkbox" name="services[]" value="Day & Night Emergency Repairs" />
+                        <span>Day &amp; Night Emergency Repairs</span>
+                    </label>
+                </div>
+
+                <!-- SECTION 3: PROJECT DETAILS -->
+                <div class="form-section-title">Project Details / Description</div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <textarea id="message" name="message" placeholder=" "></textarea>
+                        <label for="message">Project Details / Description</label>
+                    </div>
+                </div>
+
+                <!-- File Attachment Drop Zone -->
+                <div class="file-upload-section">
+                    <label for="file-picker" id="drop-zone" class="file-upload-label">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <span class="file-upload-text">Snap a photo of the broken part or project sketch!</span>
+                        <span class="file-upload-hint">Drag &amp; drop files or click to browse (Max 5MB total)</span>
+                    </label>
+                    <input type="file" id="file-picker" class="file-picker-input" multiple accept="image/*,.pdf,.doc,.docx" />
+                    
+                    <!-- File Grid -->
+                    <div id="file-grid" class="file-grid"></div>
+                </div>
+
+                <button type="submit" id="submit-btn" class="submit-btn">
+                    <span>Get My Quote</span>
+                    <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+
+                <!-- Trust & Privacy Disclaimer -->
+                <div class="form-trust-notice">
+                    <span>By submitting this form, you agree to our <a href="privacy.html">privacy policy</a>. We'll never share your information.</span>
+                </div>
+
+            </form>
+        </div>
+
+    </main>
+
+    <script>
+        const filePicker = document.getElementById('file-picker');
+        const dropZone = document.getElementById('drop-zone');
+        const fileGridContainer = document.getElementById('file-grid');
+        const fileInputHolder = document.getElementById('file-input-holder');
+        const statusBanner = document.getElementById('status-banner');
+        const statusText = document.getElementById('status-text');
+        const form = document.getElementById('onboarding-form');
+        const submitBtn = document.getElementById('submit-btn');
+
+        let validFiles = [];
+        
+        // FormSubmit Base64 payload limit cap
+        const MAX_TOTAL_MB = 5;
+
+        function showError(msg) {
+            statusBanner.className = 'message-banner error';
+            statusText.innerText = msg;
+            statusBanner.style.display = 'flex';
+            statusBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function showSuccess(msg) {
+            statusBanner.className = 'message-banner success';
+            statusText.innerText = msg;
+            statusBanner.style.display = 'flex';
+        }
+
+        function clearBanner() {
+            statusBanner.style.display = 'none';
+            statusText.innerText = '';
+        }
+
+        // Helper: Compress compressible images client-side while preserving PNG transparency
+        function compressImage(file, maxWidth = 1600, maxHeight = 1600, quality = 0.7) {
+            return new Promise((resolve) => {
+                const isPng = file.type === 'image/png' || file.name.toLowerCase().endsWith('.png');
+                if (!file.type.startsWith('image/') || isPng) {
+                    return resolve(file); 
+                }
+
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.src = event.target.result;
+                    img.onload = () => {
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > height) {
+                            if (width > maxWidth) {
+                                height = Math.round((height * maxWidth) / width);
+                                width = maxWidth;
+                            }
+                        } else {
+                            if (height > maxHeight) {
+                                width = Math.round((width * maxHeight) / height);
+                                height = maxHeight;
+                            }
+                        }
+
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        canvas.toBlob((blob) => {
+                            if (!blob) {
+                                resolve(file);
+                                return;
+                            }
+                            const compressedFile = new File([blob], file.name.replace(/\.[^/.]+$/, "") + ".jpg", {
+                                type: 'image/jpeg',
+                                lastModified: Date.now()
+                            });
+                            resolve(compressedFile);
+                        }, 'image/jpeg', quality);
+                    };
+                    img.onerror = () => resolve(file);
+                };
+                reader.onerror = () => resolve(file);
+            });
+        }
+
+        async function processFiles(files) {
+            clearBanner();
+
+            for (let file of files) {
+                if (validFiles.some(f => f.name === file.name && f.size === file.size)) {
+                    showError(`"${file.name}" is already attached.`);
+                    continue;
+                }
+
+                let fileToAttach = file;
+                const isPng = file.type === 'image/png' || file.name.toLowerCase().endsWith('.png');
+
+                if (file.type.startsWith('image/') && !isPng) {
+                    showSuccess(`Optimizing image: ${file.name}...`);
+                    fileToAttach = await compressImage(file);
+                    clearBanner();
+                }
+
+                const currentTotalBytes = validFiles.reduce((acc, f) => acc + f.size, 0);
+                if ((currentTotalBytes + fileToAttach.size) / (1024 * 1024) > MAX_TOTAL_MB) {
+                    showError(`"${file.name}" was rejected. Total upload size must be under ${MAX_TOTAL_MB}MB.`);
+                    continue;
+                }
+
+                validFiles.push(fileToAttach);
+            }
+
+            renderUI();
+        }
+
+        filePicker.addEventListener('change', (e) => {
+            processFiles(e.target.files);
+            filePicker.value = '';
+        });
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropZone.classList.add('drag-over');
+            }, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropZone.classList.remove('drag-over');
+            }, false);
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            const dt = e.dataTransfer;
+            if (dt && dt.files && dt.files.length > 0) {
+                processFiles(dt.files);
+            }
+        });
+
+        function renderUI() {
+            fileGridContainer.innerHTML = '';
+
+            validFiles.forEach((file, index) => {
+                const fileTile = document.createElement('div');
+                fileTile.className = 'file-tile';
+
+                const fileSizeKB = (file.size / 1024).toFixed(1);
+                const isImage = file.type.startsWith('image/');
+
+                const closeSvg = `
+                    <button type="button" class="file-remove-btn" title="Remove file" onclick="removeFile(${index})">
+                        <svg viewBox="0 0 24 24">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                `;
+
+                let previewHTML = '';
+                if (isImage) {
+                    const imageUrl = URL.createObjectURL(file);
+                    previewHTML = `<div class="file-tile-preview"><img src="${imageUrl}" alt="preview" /></div>`;
+                } else {
+                    previewHTML = `
+                        <div class="file-tile-preview">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                            </svg>
+                        </div>
+                    `;
+                }
+
+                fileTile.innerHTML = `
+                    ${closeSvg}
+                    ${previewHTML}
+                    <div class="file-tile-info">
+                        <span class="file-tile-name" title="${file.name}">${file.name}</span>
+                        <span class="file-tile-size">${fileSizeKB} KB</span>
+                    </div>
+                `;
+
+                fileGridContainer.appendChild(fileTile);
+            });
+        }
+
+        function removeFile(index) {
+            validFiles.splice(index, 1);
+            clearBanner();
+            renderUI();
+        }
+
+        form.addEventListener('submit', (e) => {
+            clearBanner();
+
+            const inputs = form.querySelectorAll('input[required], select[required], textarea[required]');
+            let isValid = true;
+
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    isValid = false;
+                    input.classList.add('invalid');
+                } else {
+                    input.classList.remove('invalid');
+                }
+            });
+
+            if (!isValid) {
+                e.preventDefault();
+                showError("Please fill out all required fields.");
+                return;
+            }
+
+            const totalBytes = validFiles.reduce((acc, f) => acc + f.size, 0);
+            if (totalBytes / (1024 * 1024) > MAX_TOTAL_MB) {
+                e.preventDefault();
+                showError(`Total file payload exceeds ${MAX_TOTAL_MB}MB.`);
+                return;
+            }
+
+            fileInputHolder.innerHTML = '';
+            
+            validFiles.forEach((file, index) => {
+                const hiddenInput = document.createElement('input');
+                hiddenInput.type = 'file';
+                hiddenInput.name = index === 0 ? 'attachment' : `attachment_${index + 1}`;
+                hiddenInput.style.display = 'none';
+
+                const dt = new DataTransfer();
+                dt.items.add(file);
+                hiddenInput.files = dt.files;
+
+                fileInputHolder.appendChild(hiddenInput);
+            });
+        });
+    </script>
+</body>
+
+
+</body>
+</html>
